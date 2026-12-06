@@ -2,6 +2,7 @@ import { Aperture, Clapperboard } from 'lucide-react';
 import { FacadePanel } from '../features/facade';
 import { MappingPanel } from '../features/mapping';
 import { MediaPanel } from '../features/media';
+import { RehearsalPanel } from '../features/rehearsal';
 import { TimelinePanel } from '../features/timeline';
 import { Stage,VenuePanel } from '../features/venue';
 import { useShow } from './useShow';
@@ -26,6 +27,7 @@ export function Workspace() {
         <TimelinePanel time={clock.time} playing={clock.playing} seek={clock.seek} toggle={clock.toggle}
           selected={show.cueId} cues={show.cues} regions={show.regions} artworks={show.artworks}
           choose={show.selectCue} add={show.createCue} edit={show.editCue} remove={show.removeCue} canAdd={!!show.region}/>
+        <RehearsalPanel rehearsal={show.rehearsal}/>
       </div>
       <div className="right-stack">
         <MappingPanel surface={show.surface} regions={show.related} current={show.region}

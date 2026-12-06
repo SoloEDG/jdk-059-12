@@ -5,6 +5,7 @@ import { initialRegions, newRegion } from '../features/mapping';
 import { library, loadArtwork } from '../features/media';
 import { addCue, initialCues, layersAt, lightAt, lightTrack, useClock } from '../features/timeline';
 import { initialView } from '../features/venue';
+import { useRehearsal } from '../features/rehearsal';
 import { clamp } from '../shared/numeric';
 
 export function useShow() {
@@ -23,6 +24,7 @@ export function useShow() {
   const region=related.find(item=>item.id===regionId);
   const surfaces=visibleStructure(view.blocker);
   const ambient=clamp(view.ambient+lightAt(lightTrack,clock.time),0,1);
+  const rehearsal=useRehearsal({cues,setCues,regions,artworks,clock,view,setView,setMessage});
   function selectSurface(id:string) {
     setSurface(id);
     setRegion(regions.find(item=>item.surfaceId===id)?.id??'');
@@ -74,7 +76,7 @@ export function useShow() {
   }
   return {
     clock,surface,related,region,cueId,artworkId,cues,regions,artworks,view,setView,
-    surfaces,ambient,layers:layersAt(cues,regions,artworks,clock.time),message,
+    surfaces,ambient,layers:layersAt(cues,regions,artworks,clock.time),message,rehearsal,
     selectSurface,setRegion,setArtwork,createRegion,editRegion,selectCue,createCue,editCue,removeCue,importArtwork,
   };
 }

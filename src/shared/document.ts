@@ -19,7 +19,7 @@ export type Artwork = {
   mode: 'wave' | 'grid' | 'rings' | 'image';
   image?: HTMLImageElement;
 };
-export type Cue = { id: string; regionId: string; artworkId: string; start: number; end: number; fade: number };
+export type Cue = { id: string; regionId: string; artworkId: string; start: number; end: number; fade: number; locked?: boolean };
 export type LightCue = { second: number; level: number };
 export type Venue = { angle: number; elevation: number; ambient: number; outlines: boolean; blocker: boolean };
 export type Op = (message: string) => void;

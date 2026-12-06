@@ -9,10 +9,10 @@ export const lightTrack: LightCue[] = [
 export const initialCues: Cue[] = [
   {id:'source-wall',regionId:'wall-pattern',artworkId:'tide',start:0,end:12,fade:1},
   {id:'source-roof',regionId:'frieze-pattern',artworkId:'rings',start:0,end:13,fade:1},
-  {id:'source-door',regionId:'door-pattern',artworkId:'rings',start:3,end:15,fade:1.6},
+  {id:'source-door',regionId:'door-pattern',artworkId:'rings',start:3,end:15,fade:1.6,locked:true},
   ...[1,2,3,4,5].map(n=>({id:'source-window-'+n,regionId:'light-'+n,artworkId:n%2===0?'rings':'grid',start:n*.38,end:14+n*.44,fade:1})),
   ...[1,2].map(n=>({id:'source-pillar-'+n,regionId:'pillar-'+n,artworkId:'tide',start:0,end:16,fade:1.1})),
-  {id:'finale',regionId:'wall-pattern',artworkId:'rings',start:10,end:18,fade:2},
+  {id:'finale',regionId:'wall-pattern',artworkId:'rings',start:10,end:18,fade:2,locked:true},
 ];
 
 export function addCue(region: Region, artworkId: string, time: number): Cue {

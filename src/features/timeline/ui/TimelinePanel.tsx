@@ -54,6 +54,8 @@ export function TimelinePanel({time,playing,seek,toggle,cues,regions,artworks,se
         {label}<input aria-label={'提示'+label} type="number" step=".1" min="0" max={SHOW_LENGTH} value={current[key]}
           onChange={event=>edit(reviseCue(current,key,event.currentTarget.valueAsNumber))}/>
       </label>)}
+      <label className="lock-field">锁定<input aria-label="锁定提示" type="checkbox" checked={!!current.locked}
+        onChange={event=>edit({...current,locked:event.target.checked})}/></label>
       <button className="icon" aria-label="移除提示" onClick={()=>remove(current)}><X size={16}/></button>
     </div>}
   </section>;
